@@ -250,6 +250,20 @@ body.flow .hero .heroqr{display:none!important}
 .flowline b{display:block;font-size:17px;color:var(--deep);line-height:1.2}
 .flowline span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.3}
 ul.tl2{margin:10px 0 0;padding-left:20px;font-size:18px}ul.tl2 li{margin:6px 0}
+.circ3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.circ3 div{background:var(--wash);border-radius:14px;padding:16px 20px;border-left:6px solid var(--c,var(--m1))}
+.circ3 b{display:block;font-family:var(--serif);font-size:24px;color:var(--deep);line-height:1.15}
+.circ3 span{display:block;font-size:17px;color:var(--muted);margin-top:6px;line-height:1.35}
+.cflow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px;counter-reset:cf}
+.cflow div{position:relative;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px 16px}
+.cflow div::before{counter-increment:cf;content:counter(cf);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--royal);color:#fff;font-weight:800;font-size:15px;margin-bottom:6px}
+.cflow div:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:800;font-size:20px}
+.cflow b{display:block;font-size:20px;color:var(--deep);line-height:1.2}
+.cflow span{display:block;font-size:16.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+.ctitle{font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--royal);margin-top:24px}
+.keep{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.keep span{background:var(--goldsoft);color:var(--deep);border-radius:999px;padding:7px 14px;font-size:16px;font-weight:700}
+body.flow .cflow{grid-template-columns:1fr}body.flow .cflow div::after{display:none}body.flow .circ3{grid-template-columns:1fr}
 .skills{display:flex;flex-wrap:wrap;gap:10px}
 .skill{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:18px;font-weight:600;color:var(--deep);min-height:44px}
 .skill.on{background:var(--gold);border-color:var(--gold)}
@@ -486,8 +500,8 @@ body.flow .facts,body.flow .quarters{grid-template-columns:minmax(0,1fr)!importa
         <div class="skills" id="skills"></div>
         <p id="skillN" style="font-size:20px;font-weight:700;color:var(--deep);margin-top:12px"></p>
       </div>
-      <div class="chat" data-wall="drv-skill" style="flex-direction:column">
-        <div class="q"><i>Phone or chat</i>One thing Rotary taught you that you've used at work, at home or in your community.</div>
+      <div class="chat" data-wall="drv-skill" data-q="One thing Rotary taught you that you&#39;ve used at work, at home or in your community" style="flex-direction:column">
+        <div class="q"><i>Phone or chat</i>One thing Rotary taught you that you've used at work, at home or in your community. Tap one on your phone, or write your own.</div>
       </div>
     </div>
   </div>
@@ -596,7 +610,32 @@ body.flow .facts,body.flow .quarters{grid-template-columns:minmax(0,1fr)!importa
   <aside class="n">Say it plainly: "Everyone is looking for someone else to make a start. This is how you'll see who already has." Click "Show what clubs are trying" to put the live report-backs on screen (it needs the presenter sign-in; otherwise use the presenter screen's "What clubs are trying" and Show live screen). Then Show talk and go to the ask.</aside>
 </section>
 
-<!-- 16 THE ASK -->
+<!-- 16 THE DRIVERS' CIRCLE -->
+<section class="slide" id="circle" data-t="The drivers' circle" data-mins="1.5">
+  <div class="pad" style="padding-top:52px">
+    <div class="kicker">The drivers' circle</div>
+    <h2 style="font-size:46px;max-width:1300px">One club's idea becomes every club's idea. That's what the circle is for.</h2>
+    <div class="circ3">
+      <div style="--c:var(--m1)"><b>Ideas across</b><span>Thirty minutes on Zoom, once a month. Nobody presents. Two drivers share what they tried, and everyone leaves with one small next step.</span></div>
+      <div style="--c:var(--m5)"><b>Information down</b><span>Each month's theme follows the Membership Hub's year planner, so you're talking about what Membership Chairs are doing anyway.</span></div>
+      <div style="--c:var(--m2)"><b>Feedback up</b><span>Your report-backs, including "not yet", show the District where clubs are stuck and need a hand.</span></div>
+    </div>
+    <div class="ctitle">Where your report-back goes, and who sees it</div>
+    <div class="cflow">
+      <div><b>You report back</b><span>One minute, anonymous, when your 30-day reminder pops up. Or share a story.</span></div>
+      <div><b>What clubs are trying</b><span>Every report-back, from every club, on screen at the next circle.</span></div>
+      <div><b>The monthly roundup</b><span>Sent to every President and Membership Chair. Stories go in the District newsletter.</span></div>
+      <div><b>The District team acts</b><span>The District Membership Chair spots where clubs are stuck and offers help: a resource, a visit, or a club that's done it.</span></div>
+      <div><b>Presidents meeting</b><span>Opens with "Did you try it?" and two stories from drivers.</span></div>
+    </div>
+    <div class="ctitle">What keeps it moving</div>
+    <div class="keep"><span>Same time each month</span><span>A different host each time</span><span>Two stories booked a week ahead</span><span>Your reminder brings you back</span><span>Small is good</span><span>"Not yet" counts</span></div>
+    <div class="res-row" style="margin-top:16px"><span data-res="circle"></span><span data-res="story"></span></div>
+  </div>
+  <aside class="n">The point of this slide: a report-back isn't filling in a form for the District. It's how the next club gets to borrow what worked, and how the District knows where to help. Walk the five steps left to right, then say: "Nothing you send disappears into a folder. Every Membership Chair sees the roundup, and it's the first thing we look at in a Presidents meeting." Finish with "What keeps it moving": the circle stays alive because it's short, the host rotates, and the reminder brings people back. That's why the next slide asks who's in.</aside>
+</section>
+
+<!-- 17 THE ASK -->
 <section class="slide" id="ask" data-t="Who's in?" data-mins="1.5">
   <div class="split" style="grid-template-columns:1fr 600px">
     <div class="pad" style="position:relative;padding:60px 40px 0 80px">
@@ -620,7 +659,7 @@ body.flow .facts,body.flow .quarters{grid-template-columns:minmax(0,1fr)!importa
   <aside class="n">Say: "This isn't only for the people in this room. Often the best person is a newer member nobody has thought to ask." If someone taps "I know someone", ask them to send that person the drivers' kit link tonight. Pause before the vote. Then the AI summary on the presenter screen (it reads every vote and wall from today) and everyone taps the one idea they'll try. Collect names of "I'm in" people via the Zoom chat or a follow-up email; the vote itself is anonymous.</aside>
 </section>
 
-<!-- 17 CLOSE -->
+<!-- 18 CLOSE -->
 <section class="slide" id="library" data-t="It's in your hands" data-mins="0.5">
   <div class="pad" style="padding-top:52px">
     <div style="display:grid;grid-template-columns:1fr 520px;gap:40px;align-items:end">
@@ -738,16 +777,20 @@ document.getElementById('wallAdd').addEventListener('click',wallGo);
 wallIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();wallGo()}e.stopPropagation()});
 function allNotes(){
   const out=ideas.map(i=>({...i,live:false}));
-  Object.keys(liveNotes).forEach(w=>liveNotes[w].forEach((t,k)=>out.push({id:'L'+w+k,text:t.text,wall:w,votes:0,r:t.r,live:true})));
+  Object.keys(liveNotes).forEach(w=>group(liveNotes[w].map(t=>t.text)).forEach((g,k)=>out.push({id:'L'+w+k,text:g.n>1?g.t+'  ×'+g.n:g.t,wall:w,votes:0,r:(liveNotes[w][k]||{}).r||'0',live:true})));
   return out;
 }
+const CHIPS={'drv-skill':["Chairing a meeting","Public speaking","Budgeting","Project management","Leading volunteers","Negotiating with partners","Fundraising","Writing & storytelling","Running an event","Mentoring others","Strategic planning","Working across cultures","Handling conflict","Governance & boards","Digital & social media"]};
+const group=list=>{const m=new Map();list.forEach(t=>{const k=t.trim().toLowerCase();if(!k)return;const g=m.get(k);if(g)g.n++;else m.set(k,{t:t.trim(),n:1})});return [...m.values()]};
 function renderAll(){
   const all=allNotes();
   document.querySelectorAll('[data-mini]').forEach(el=>{
     const t=el.dataset.mini;
-    el.innerHTML=all.filter(i=>i.wall===t).map(i=>`<span class="sticky">${esc(i.text)}</span>`).join('');
+    const skip=CHIPS[t]&&t==='drv-skill'?new Set(CHIPS[t].map(x=>x.toLowerCase())):null;
+    el.innerHTML=group(all.filter(i=>i.wall===t).map(i=>i.text)).filter(g=>!skip||!skip.has(g.t.toLowerCase())).map(g=>`<span class="sticky">${esc(g.t)}${g.n>1?' <b>×'+g.n+'</b>':''}</span>`).join('');
     el.scrollTop=el.scrollHeight;
   });
+  if(window.__skLive)window.__skLive();
   const box=document.getElementById('wallBox');
   const sorted=all.slice().sort((a,b)=>(b.wall==='drv-breakout')-(a.wall==='drv-breakout')||b.votes-a.votes);
   box.innerHTML=sorted.length?sorted.map(i=>`<div class="note${i.live?' live':''}" style="--r:${esc(i.r)}deg;background:${WBY[i.wall].col}">${esc(i.text)}<small>${esc(WBY[i.wall].topic)}</small>${i.live?'':`<button class="vote" data-v="${esc(i.id)}" aria-label="Plus one">+1${i.votes?' · '+i.votes:''}</button><button class="x" data-x="${esc(i.id)}" aria-label="Remove idea">×</button>`}</div>`).join('')
@@ -796,6 +839,9 @@ const skBox=document.getElementById('skills'),skN=document.getElementById('skill
 skBox.innerHTML=SKILLS.map((k,i)=>`<button class="skill" data-k="${i}" aria-pressed="false">${esc(k)}</button>`).join('');
 const skUpd=()=>{const n=skBox.querySelectorAll('.on').length;skN.textContent=n+' of '+SKILLS.length+' leadership skills learned by people on this call, without paying a cent in course fees.'};
 skBox.addEventListener('click',e=>{const b=e.target.closest('.skill');if(!b)return;b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));skUpd()});skUpd();
+/* answers tapped on phones light up the matching skill, with a count */
+window.__skLive=()=>{const L=(liveNotes['drv-skill']||[]).map(x=>x.text.trim().toLowerCase());if(!L.length)return;
+  skBox.querySelectorAll('.skill').forEach((b,i)=>{const n=L.filter(t=>t===SKILLS[i].toLowerCase()).length;if(n){b.classList.add('on');b.setAttribute('aria-pressed','true');b.dataset.n=n;b.textContent=SKILLS[i]+' · '+n}});skUpd()};
 
 /* ---------- every role is a training ground ---------- */
 const CV=[["Project lead","Take a community project from idea to done: scope it, recruit helpers, manage a budget, report back.","Led a 25-volunteer community project from concept to delivery, on time and on budget."],
@@ -935,7 +981,7 @@ const live=(()=>{
     const p=s.querySelector('[data-poll]'),w=s.querySelector('[data-wall],[data-wallbox]');
     let act=null;
     if(p){const P=POLLS[p.dataset.poll];act={type:'poll',id:p.dataset.poll,title:P.q,options:P.opts,open:true,reveal:false}}
-    else if(w){const id=w.dataset.wall||w.dataset.wallbox;const q=w.dataset.q?w.dataset.q:(w.querySelector('.q')?w.querySelector('.q').textContent.replace(/^Phone or chat/,'').trim():WBY[id].topic);act={type:'wall',id,title:q,open:true}}
+    else if(w){const id=w.dataset.wall||w.dataset.wallbox;const q=w.dataset.q?w.dataset.q:(w.querySelector('.q')?w.querySelector('.q').textContent.replace(/^Phone or chat/,'').trim():WBY[id].topic);act={type:'wall',id,title:q,open:true};if(CHIPS[id])act.chips=CHIPS[id]}
     if(!act){/* no live element: leave phones on the last question */return}
     if(force||s.dataset.opened!=='1'||true){api('set',{activity:act}).then(()=>{s.dataset.opened='1'}).catch(()=>{})}
     poll();

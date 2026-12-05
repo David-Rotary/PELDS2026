@@ -34,6 +34,9 @@ main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
 .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);background:#fff}
 .links a:hover{border-color:var(--azure)}
 .links a.talk{background:#eaf2fd;border-color:#b9d3f4}
+.links a.cur{background:#F7A81B;border-color:#F7A81B;color:#0B2A5C;font-weight:800;box-shadow:0 0 0 3px rgba(247,168,27,.35)}
+.links a.cur::after{content:' ◀ on screen';font-weight:700;margin-left:4px}
+.links a.last{outline:3px dashed #F7A81B;outline-offset:2px}
 .links a.pres{background:#fff4dc;border-color:#f3d08a}
 .links a.web{background:#eef9f1;border-color:#bfe6cd}
 .links a.tab{margin-left:-6px;padding:7px 9px;background:#eef9f1;border-color:#bfe6cd;font-weight:400}
@@ -191,6 +194,16 @@ var SECTIONS = [
     SECTIONS.forEach(function (s) { var el = document.getElementById(s.id); var now = s.id === store.now; if (now) hit = true; el.classList.toggle('now', now); el.classList.toggle('done', !!store.now && !hit); });
   }
   mark();
+  /* follow the talk: highlight the slide on screen, move "now" to its section, and keep it in view */
+  function follow(n) {
+    document.querySelectorAll('.links a.cur').forEach(function (a) { a.classList.remove('cur'); });
+    document.querySelectorAll('.links a.talk[data-n="' + n + '"]').forEach(function (a) { a.classList.add('cur'); });
+    var sec = SECTIONS.filter(function (s) { return s.talk && s.talk.indexOf(+n) >= 0; })[0];
+    if (!sec || store.now === sec.id) return;
+    store.now = sec.id; save(); mark();
+    var el = document.getElementById(sec.id), r = el.getBoundingClientRect(), top = (document.querySelector('header') || {}).offsetHeight || 0;
+    if (r.top < top || r.top > window.innerHeight - 120) window.scrollTo({ top: window.scrollY + r.top - top - 10, behavior: 'smooth' });
+  }
   /* timer */
   var clock = document.getElementById('clock');
   function tick() { if (!store.t0) { clock.textContent = '0:00'; return; } var s = Math.floor((Date.now() - store.t0) / 1000); clock.textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
@@ -218,6 +231,7 @@ var SECTIONS = [
     if (m.stage === 'alive') { stageSeen = Date.now(); showing = m.showing; status(); }
     if (m.talkAt) {
       talkSeen = Date.now();
+      follow(m.talkAt);
       nowbox.classList.add('show');
       nowbox.innerHTML = '<b>Slide ' + m.talkAt + ' / ' + m.total + '</b> · ' + esc(m.title).slice(0, 120) + (m.notes ? '<div class="nn">' + esc(m.notes).replace(/\n/g, '<br>') + '</div>' : '');
       document.getElementById('pPoll').style.display = m.isPoll ? '' : 'none';
@@ -255,6 +269,7 @@ var SECTIONS = [
   /* blue buttons: move the projector's talk instead of opening a new window */
   list.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    if (a.closest('.links')) { document.querySelectorAll('.links a.last').forEach(function (x) { x.classList.remove('last'); }); a.classList.add('last'); }
     if (a.classList.contains('talk') && (stageUp() || talkSeen)) { e.preventDefault(); send({ show: 'talk' }); send({ talk: 'go', n: +a.dataset.n }); }
     else if (a.classList.contains('pres') && stageUp()) { send({ show: 'live' }); } /* controls open here on the laptop, results go to the projector */
     /* web pages show on the projector when it is open (Ctrl/Shift-click or ↗ opens a laptop tab instead) */

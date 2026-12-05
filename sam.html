@@ -697,14 +697,17 @@ document.getElementById('wallAdd').addEventListener('click',wallGo);
 wallIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();wallGo()}e.stopPropagation()});
 function allNotes(){
   const out=ideas.map(i=>({...i,live:false}));
-  Object.keys(liveNotes).forEach(w=>liveNotes[w].forEach((t,k)=>out.push({id:'L'+w+k,text:t.text,wall:w,votes:0,r:t.r,live:true})));
+  Object.keys(liveNotes).forEach(w=>group(liveNotes[w].map(t=>t.text)).forEach((g,k)=>out.push({id:'L'+w+k,text:g.n>1?g.t+'  ×'+g.n:g.t,wall:w,votes:0,r:(liveNotes[w][k]||{}).r||'0',live:true})));
   return out;
 }
+const CHIPS={'sam-asked':["A friend","Someone at work","A family member","A neighbour","Someone from my sport, school or church","A business contact","I found Rotary myself"],'sam-welcome':["A named mentor","A real job in their first month","Introductions to everyone","A welcome pack or badge","A check-in call","Invited to a social event","Honestly, not much yet"]};
+const group=list=>{const m=new Map();list.forEach(t=>{const k=t.trim().toLowerCase();if(!k)return;const g=m.get(k);if(g)g.n++;else m.set(k,{t:t.trim(),n:1})});return [...m.values()]};
 function renderAll(){
   const all=allNotes();
   document.querySelectorAll('[data-mini]').forEach(el=>{
     const t=el.dataset.mini;
-    el.innerHTML=all.filter(i=>i.wall===t).map(i=>`<span class="sticky">${esc(i.text)}</span>`).join('');
+    const skip=CHIPS[t]&&t==='drv-skill'?new Set(CHIPS[t].map(x=>x.toLowerCase())):null;
+    el.innerHTML=group(all.filter(i=>i.wall===t).map(i=>i.text)).filter(g=>!skip||!skip.has(g.t.toLowerCase())).map(g=>`<span class="sticky">${esc(g.t)}${g.n>1?' <b>×'+g.n+'</b>':''}</span>`).join('');
     el.scrollTop=el.scrollHeight;
   });
   const box=document.getElementById('wallBox');
@@ -913,7 +916,7 @@ const live=(()=>{
     const p=s.querySelector('[data-poll]'),w=s.querySelector('[data-wall],[data-wallbox]');
     let act=null;
     if(p){const P=POLLS[p.dataset.poll];act={type:'poll',id:p.dataset.poll,title:P.q,options:P.opts,open:true,reveal:false}}
-    else if(w){const id=w.dataset.wall||w.dataset.wallbox;const q=id==='sam-90day'?"What's one thing your club will try in the next 90 days?":(w.querySelector('.q')?w.querySelector('.q').textContent.replace(/^Phone or chat/,'').trim():WBY[id].topic);act={type:'wall',id,title:q,open:true}}
+    else if(w){const id=w.dataset.wall||w.dataset.wallbox;const q=id==='sam-90day'?"What's one thing your club will try in the next 90 days?":(w.querySelector('.q')?w.querySelector('.q').textContent.replace(/^Phone or chat/,'').trim():WBY[id].topic);act={type:'wall',id,title:q,open:true};if(CHIPS[id])act.chips=CHIPS[id]}
     if(!act){/* no live element: leave phones on the last question */return}
     if(force||s.dataset.opened!=='1'||true){api('set',{activity:act}).then(()=>{s.dataset.opened='1'}).catch(()=>{})}
     poll();

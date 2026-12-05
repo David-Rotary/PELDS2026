@@ -171,7 +171,7 @@
   }
   function sideDone(s, h) {
     s.innerHTML = h;
-    s.querySelectorAll('[data-sw]').forEach(function (b) { b.onclick = function () { var w = memSet().walls.filter(function (x) { return x[0] === b.dataset.sw; })[0]; setAct({ type: 'wall', id: w[0], title: w[1], open: true }); }; });
+    s.querySelectorAll('[data-sw]').forEach(function (b) { b.onclick = function () { var w = memSet().walls.filter(function (x) { return x[0] === b.dataset.sw; })[0]; var A = { type: 'wall', id: w[0], title: w[1], open: true }; if (WALL_CHIPS[w[0]]) A.chips = WALL_CHIPS[w[0]]; setAct(A); }; });
     s.querySelectorAll('[data-sp]').forEach(function (b) { b.onclick = function () { var q = memSet().polls.filter(function (x) { return x.id === b.dataset.sp; })[0]; setAct({ type: 'poll', id: q.id, title: q.title, ask: q.ask, options: q.options, open: true, reveal: false }); }; });
     document.getElementById('sess').onchange = function () { room = this.value; ls('pe-room', room); act = { type: 'idle' }; themes = ''; lastSummary = ''; clearTimeout(timer); connect(); };
     s.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { action(b.dataset.a); }; });
@@ -207,6 +207,8 @@
     { id: 'drv-in', title: 'Will you start the membership conversation in your club?', ask: 'Tap one.', options: ['I\'m in', 'I\'m in, with some help', 'I know someone in my club who\'d be great at this', 'I\'ll take it to my Board first', 'Not this year'] }];
   function memSet() { return /^membership-?drivers/i.test(room) ? { name: 'It\'s in your hands', walls: DRV_WALLS, polls: DRV_POLLS } : { name: 'Meet Sam', walls: SAM_WALLS, polls: SAM_POLLS }; }
   SAM_WALLS.concat(DRV_WALLS).forEach(function (w) { WALLS[w[0]] = w[1]; });
+  /* tap-to-answer suggestions shown on phones for these walls (people can still write their own) */
+  var WALL_CHIPS = { 'drv-skill': ["Chairing a meeting","Public speaking","Budgeting","Project management","Leading volunteers","Negotiating with partners","Fundraising","Writing & storytelling","Running an event","Mentoring others","Strategic planning","Working across cultures","Handling conflict","Governance & boards","Digital & social media"], 'sam-asked': ["A friend","Someone at work","A family member","A neighbour","Someone from my sport, school or church","A business contact","I found Rotary myself"], 'sam-welcome': ["A named mentor","A real job in their first month","Introductions to everyone","A welcome pack or badge","A check-in call","Invited to a social event","Honestly, not much yet"] };
   /* deep links into the toolkit: #/m/<module>/<page> */
   function tk(mid, iid) {
     var m = (PE.modules || []).filter(function (x) { return x.id === mid; })[0]; if (!m) return '';
