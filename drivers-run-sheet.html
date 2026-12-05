@@ -34,6 +34,7 @@ main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
 .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);background:#fff}
 .links a:hover{border-color:var(--azure)}
 .links a.talk{background:#eaf2fd;border-color:#b9d3f4}
+.links a.demo{background:#f6ecf7;border-color:#d9b3dc;color:#6d1570}
 .links a.cur{background:#F7A81B;border-color:#F7A81B;color:#0B2A5C;font-weight:800;box-shadow:0 0 0 3px rgba(247,168,27,.35)}
 .links a.cur::after{content:' ◀ on screen';font-weight:700;margin-left:4px}
 .links a.last{outline:3px dashed #F7A81B;outline-offset:2px}
@@ -59,6 +60,19 @@ ul{margin:6px 0;padding-left:1.2em} li{margin:3px 0}
 .nowbox{max-width:980px;margin:8px auto 0;background:rgba(0,0,0,.18);border-radius:10px;padding:8px 12px;font-size:.88rem;display:none}
 .nowbox.show{display:block}.nowbox b{color:var(--gold)}.nowbox .nn{margin-top:4px;opacity:.92;max-height:6.5em;overflow:auto}
 .sp{flex:1}
+.mw{margin:10px 0 2px;border:2px dashed #e7c56f;border-radius:10px;padding:8px 10px;background:#fffbef}
+.mwh{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#8a5a00;display:flex;justify-content:space-between;gap:8px}.mwh span{font-weight:600;text-transform:none;letter-spacing:0;color:#9b8350}
+.mw textarea{width:100%;box-sizing:border-box;border:0;background:transparent;font:1.02rem/1.5 var(--body);color:var(--ink);resize:none;min-height:3.2em;outline:none;padding:4px 0 0}
+.mw.has{border-style:solid;border-color:var(--gold)}
+.mwp{display:none;white-space:pre-wrap}
+.mwbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fffbef;border:1px solid #f0dca6;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.92rem}
+.mwbar b{color:#8a5a00}.mwbar button,.mwbar label.lb{font:700 .85rem var(--body);border:1px solid #e1c27a;background:#fff;color:var(--navy,#0B2A5C);border-radius:9px;padding:6px 11px;cursor:pointer}
+.mwbar .on{background:var(--gold);border-color:var(--gold)}.mwbar .msg{color:#2f8a57;font-weight:700}
+.cue{max-width:980px;margin:8px auto 0;background:#fff8e6;color:#0B2A5C;border-radius:12px;padding:10px 14px 12px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cue.show{display:block}.cue .ct{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#8a5a00}
+.cue .ct span{flex:1}.cue .ct button{font:700 .8rem var(--body);border:1px solid #e1c27a;background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer;color:#0B2A5C}
+.cue .cw{white-space:pre-wrap;font-size:calc(1.25rem * var(--cz,1));line-height:1.45;margin-top:6px;max-height:36vh;overflow:auto}
+@media print{.mw textarea,.mwbar,.cue{display:none}.mwp{display:block}.mw{border-style:solid}}
 @media print{header{position:static}.hb,.clock,.remote,.nowbox{display:none}.sec{break-inside:avoid}.sec.done{opacity:1}}
 </style>
 </head>
@@ -93,6 +107,8 @@ ul{margin:6px 0;padding-left:1.2em} li{margin:3px 0}
   <p class="intro"><b>In a room with a projector:</b> Click <b>Open projector window</b>, drag that window onto the projector and click its full-screen button. From then on the projector only ever shows the talk or the live results; this run sheet, your notes and the presenter controls stay on your laptop. Use ◀ ▶ (or your clicker, with this page in front) to move slides.</p>
   <p class="intro">Each button opens or jumps the right screen: <b>blue</b> buttons move the <b>talk</b> to that slide, <b>gold</b> buttons open the <b>presenter screen</b> (votes and walls), <b>green</b> buttons show a website or the toolkit on the projector (or a laptop tab if the projector isn't open; ↗ always opens a laptop tab). Click <b>Show talk</b> to come back. Tap a section heading to mark where you are. About <b>20 minutes</b> plus optional extras.</p>
   <div class="key"><span><i style="background:#b9d3f4"></i>Talk slide</span><span><i style="background:#f3d08a"></i>Presenter screen</span><span><i style="background:#bfe6cd"></i>Website / toolkit</span></div>
+  <div class="mwbar" id="mwbar"><b>My words</b><span>Type your own prompts in the yellow box in any section. When the talk reaches that section, they appear in large type at the top of this page.</span>
+    <button id="mwCue" class="on">Cue card: on</button><button id="mwSave" title="Downloads your words as a small file">Save a backup</button><label class="lb" title="Load a backup file">Load a backup<input type="file" id="mwLoad" accept=".json,application/json" hidden></label><span class="msg" id="mwMsg"></span></div>
   <div id="list"></div>
 </main>
 <script src="app/config.js"></script>
@@ -142,8 +158,9 @@ var SECTIONS = [
 
   { id: 'board', t: 9.5, d: 3.5, title: 'The Board behind the Chair', talk: [8, 9],
     notes: ['Slide 8: President, Membership Chair, together. Ask Presidents: "Which of your four is hardest?"',
-      'Slide 9: show the Explorer and draw a "Talk it over" card live. "Ten minutes at the top of a Board meeting"'],
-    links: [['talk', 8, 'Who does what'], ['talk', 9, 'Explorer'], ['web', 'membership-explorer.html', 'Pathways Explorer']] },
+      'Slide 9: show the Explorer and draw a "Talk it over" card live. "Ten minutes at the top of a Board meeting"',
+      'Optional, about 2 minutes: purple "Ask your AI demo" button. A real AI conversation with Berwick\'s details. ▶ steps it (first press finishes the typing, the next moves on). Point at the left panel as it lights up: asks before it advises, options not rules, tells you what to check. ▶ at the end returns to the talk'],
+    links: [['talk', 8, 'Who does what'], ['talk', 9, 'Explorer'], ['web', 'membership-explorer.html', 'Pathways Explorer'], ['demo', 9, 'Ask your AI demo']] },
 
   { id: 'selling', t: 13, d: 3.5, title: 'Our hidden selling point', talk: [10, 11],
     say: 'Rotary is a leadership school. We just forgot to put it in the brochure.',
@@ -228,6 +245,7 @@ var SECTIONS = [
     var d = document.createElement('section'); d.className = 'sec' + (s.optional ? ' opt' : ''); d.id = s.id;
     var links = (s.links || []).map(function (l) {
       if (l[0] === 'talk') return '<a class="talk" data-n="' + l[1] + '" href="drivers.html#' + l[1] + '" target="pe-talk"><span class="n">' + l[1] + '</span>' + esc(l[2]) + '</a>';
+      if (l[0] === 'demo') return '<a class="demo" data-n="' + l[1] + '" href="ai-demo.html" target="pe-web">▶ ' + esc(l[2]) + '</a>';
       if (l[0] === 'pres') return '<a class="pres" href="' + l[1] + '" target="pe-presenter">' + esc(l[2]) + '</a>';
       return '<a class="web" href="' + l[1] + '" target="pe-web">' + esc(l[2]) + '</a><a class="tab" href="' + l[1] + '" target="pe-web" title="Open in a tab on this laptop instead">↗</a>';
     }).join('');
@@ -245,6 +263,58 @@ var SECTIONS = [
     SECTIONS.forEach(function (s) { var el = document.getElementById(s.id); var now = s.id === store.now; if (now) hit = true; el.classList.toggle('now', now); el.classList.toggle('done', !!store.now && !hit); });
   }
   mark();
+
+  /* ---------- My words: your own prompts per section, kept in this browser, shown on a cue card as the talk moves ---------- */
+  var MWKEY = 'pe-mywords-drivers', MW = {};
+  try { MW = JSON.parse(localStorage.getItem(MWKEY) || '{}'); } catch (e) {}
+  function mwSave() { try { localStorage.setItem(MWKEY, JSON.stringify(MW)); } catch (e) {} }
+  function mwText(id) { var s = SECTIONS.filter(function (x) { return x.id === id; })[0] || {}; return MW[id] != null ? MW[id] : (s.mine || ''); }
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  SECTIONS.forEach(function (s) {
+    var sb = document.getElementById(s.id).querySelector('.sb'), box = document.createElement('div'), v = mwText(s.id);
+    box.className = 'mw' + (v ? ' has' : '');
+    box.innerHTML = '<div class="mwh">My words <span>only you see this</span></div><textarea data-w="' + s.id + '" rows="2" placeholder="Your own words for this part: the point you want to land, a story, a name, a number…"></textarea><div class="mwp"></div>';
+    sb.insertBefore(box, sb.firstChild);
+    var t = box.querySelector('textarea'); t.value = v; box.querySelector('.mwp').textContent = v; setTimeout(function () { grow(t); }, 0);
+    t.addEventListener('click', function (e) { e.stopPropagation(); });
+    t.addEventListener('input', function () { MW[s.id] = t.value; mwSave(); box.classList.toggle('has', !!t.value.trim()); box.querySelector('.mwp').textContent = t.value; grow(t); if (store.now === s.id) cue(); });
+  });
+  var cueEl = document.createElement('div'); cueEl.className = 'cue'; cueEl.id = 'cue';
+  cueEl.innerHTML = '<div class="ct"><span id="cueT">My words</span><button id="cueS" title="Smaller">A−</button><button id="cueL" title="Larger">A+</button><button id="cueH" title="Hide until the next section">Hide</button></div><div class="cw" id="cueW"></div>';
+  document.getElementById('nowbox').insertAdjacentElement('afterend', cueEl);
+  var cueOn = store.cueOff ? false : true, cueHidden = '', cz = +(store.cz || 1);
+  cueEl.style.setProperty('--cz', cz);
+  function cue() {
+    var id = store.now, v = id ? mwText(id).trim() : '', s = SECTIONS.filter(function (x) { return x.id === id; })[0];
+    var show = cueOn && v && cueHidden !== id;
+    cueEl.classList.toggle('show', !!show);
+    if (show) { document.getElementById('cueT').textContent = 'My words · ' + s.title; document.getElementById('cueW').textContent = v; }
+  }
+  var _mark = mark; mark = function () { _mark(); cue(); }; cue();
+  document.getElementById('cueH').onclick = function () { cueHidden = store.now; cue(); };
+  document.getElementById('cueL').onclick = function () { cz = Math.min(2, cz + .15); store.cz = cz; save(); cueEl.style.setProperty('--cz', cz); };
+  document.getElementById('cueS').onclick = function () { cz = Math.max(.7, cz - .15); store.cz = cz; save(); cueEl.style.setProperty('--cz', cz); };
+  var cueBtn = document.getElementById('mwCue');
+  function cueBtnUpd() { cueBtn.textContent = 'Cue card: ' + (cueOn ? 'on' : 'off'); cueBtn.classList.toggle('on', cueOn); }
+  cueBtn.onclick = function () { cueOn = !cueOn; store.cueOff = !cueOn; save(); cueBtnUpd(); cue(); }; cueBtnUpd();
+  var mwMsg = document.getElementById('mwMsg');
+  document.getElementById('mwSave').onclick = function () {
+    var out = { sheet: MWKEY, saved: new Date().toISOString(), words: {} };
+    SECTIONS.forEach(function (s) { var v = mwText(s.id); if (v.trim()) out.words[s.id] = v; });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+    a.download = 'my-words-' + MWKEY.replace('pe-mywords-', '') + '.json'; document.body.appendChild(a); a.click(); a.remove();
+    mwMsg.textContent = 'Saved ' + Object.keys(out.words).length + ' sections ✓';
+  };
+  document.getElementById('mwLoad').onchange = function () {
+    var f = this.files[0]; if (!f) return; var r = new FileReader();
+    r.onload = function () {
+      try { var d = JSON.parse(r.result), w = d.words || d, n = 0;
+        Object.keys(w).forEach(function (id) { var t = document.querySelector('textarea[data-w="' + id + '"]'); if (t) { MW[id] = w[id]; t.value = w[id]; t.dispatchEvent(new Event('input')); n++; } });
+        mwSave(); mwMsg.textContent = 'Loaded ' + n + ' sections ✓';
+      } catch (e) { mwMsg.textContent = 'That file could not be read.'; }
+    };
+    r.readAsText(f); this.value = '';
+  };
   /* follow the talk: highlight the slide on screen, move "now" to its section, and keep it in view */
   function follow(n) {
     document.querySelectorAll('.links a.cur').forEach(function (a) { a.classList.remove('cur'); });
@@ -360,7 +430,8 @@ var SECTIONS = [
   list.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a'); if (!a) return;
     if (a.closest('.links')) { document.querySelectorAll('.links a.last').forEach(function (x) { x.classList.remove('last'); }); a.classList.add('last'); }
-    if (a.classList.contains('talk') && (stageUp() || talkSeen)) { e.preventDefault(); send({ show: 'talk' }); send({ talk: 'go', n: +a.dataset.n }); }
+    if (a.classList.contains('demo') && (stageUp() || talkSeen)) { e.preventDefault(); send({ show: 'talk' }); send({ talk: 'go', n: +a.dataset.n }); setTimeout(function () { send({ talk: 'aidemo' }); }, 400); }
+    else if (a.classList.contains('talk') && (stageUp() || talkSeen)) { e.preventDefault(); send({ show: 'talk' }); send({ talk: 'go', n: +a.dataset.n }); }
     else if (a.classList.contains('pres') && stageUp()) { send({ show: 'live' }); } /* controls open here on the laptop, results go to the projector */
     /* web pages show on the projector when it is open (Ctrl/Shift-click or ↗ opens a laptop tab instead) */
     else if (a.classList.contains('web') && stageUp() && !e.ctrlKey && !e.shiftKey && !e.metaKey && frameable(a.href)) { e.preventDefault(); send({ show: 'web', url: a.href }); }

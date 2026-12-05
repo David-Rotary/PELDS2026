@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ask your AI: a real example · District 9815</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--royal:#17458F;--deep:#0B2A5C;--azure:#0067C8;--gold:#F7A81B;--goldsoft:#FEF1D6;--violet:#901F93;--ink:#1d2433;--muted:#5b6478;--line:#dfe4ee;--wash:#f3f6fb;
+  --serif:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--deep);font:17px/1.5 var(--sans);color:var(--ink);overflow:hidden}
+#vp{position:fixed;inset:0}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center;background:#fff;display:grid;grid-template-columns:470px 1fr;overflow:hidden}
+.left{background:linear-gradient(160deg,#2a0f3d,#5a1a6e 60%,#901F93);color:#fff;padding:34px 34px 22px;display:flex;flex-direction:column;height:900px;min-height:0}
+.kick{font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--serif);font-weight:800;font-size:36px;line-height:1.05;margin:6px 0 4px}
+.lead{font-size:15px;opacity:.88;margin:0 0 12px}
+.ctx{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px}
+.ctx h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#f3d3ff}
+.f{display:grid;grid-template-columns:96px 1fr;gap:6px;font-size:14.5px;line-height:1.3;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.f:last-child{border:0}.f span{opacity:.7}.f b{font-weight:700;min-height:1.4em}
+.why{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.why div{border-radius:12px;padding:7px 12px;background:rgba(255,255,255,.07);font-size:14.5px;line-height:1.3;opacity:.45;transition:all .35s;border-left:4px solid transparent}
+.why div b{display:block;font-size:16px}
+.why div.on{opacity:1;background:rgba(247,168,27,.18);border-left-color:var(--gold)}
+.foot{margin-top:auto;font-size:12.5px;opacity:.7;padding-top:10px}
+.right{display:flex;flex-direction:column;min-width:0;min-height:0;height:900px;background:var(--wash)}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 28px;border-bottom:1px solid var(--line);background:#fff;font-weight:700;color:var(--deep)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#38b26a;display:inline-block}
+.bar .sp{flex:1}.bar .st{font-weight:600;color:var(--muted);font-size:14px}
+#chat{flex:1;min-height:0;overflow-y:auto;padding:22px 34px 40px}
+.msg{max-width:960px;margin:0 0 16px;display:flex;gap:12px;align-items:flex-start;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.msg .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.msg .bub{border-radius:16px;padding:14px 18px;font-size:18.5px;line-height:1.5;min-width:0}
+.msg.me{flex-direction:row-reverse;margin-left:auto}
+.msg.me .av{background:var(--royal)}.msg.me .bub{background:var(--royal);color:#fff;border-top-right-radius:4px}
+.msg.ai .av{background:var(--violet)}.msg.ai .bub{background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+.bub h3{font-family:var(--serif);font-size:21px;color:var(--deep);margin:12px 0 4px}.bub h3:first-child{margin-top:0}
+.bub ul,.bub ol{margin:4px 0 6px;padding-left:22px}.bub li{margin:3px 0}
+.bub p{margin:0 0 8px}.bub p:last-child{margin-bottom:0}
+.bub .hl{background:rgba(247,168,27,.35);border-radius:4px;padding:0 3px;color:#fff}
+.msg.me .bub .dim{opacity:.8;font-size:16px}
+.sent{font-size:16.5px}.sent b{display:block;font-size:18px;margin-bottom:2px}
+.cv{background:var(--goldsoft);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:17px}
+.typing{display:inline-flex;gap:5px;padding:6px 2px}.typing i{width:8px;height:8px;border-radius:50%;background:#b9a3c9;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-5px);opacity:.5}}
+#end{position:absolute;inset:0;background:#0B2A5C;color:#fff;display:none;align-items:center;justify-content:center;z-index:5}
+#end.show{display:flex}
+.endin{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:center;max-width:1300px;padding:0 60px}
+.endin h2{font-family:var(--serif);font-size:58px;line-height:1.05;margin:6px 0 18px}
+.endin ol{font-size:24px;line-height:1.5;padding-left:28px;margin:0}.endin li{margin:6px 0}
+.qr{background:#fff;border-radius:16px;padding:14px;text-align:center;color:var(--deep);font-weight:700;font-size:16px}
+.qr svg{width:100%;height:auto;display:block}
+#hint{position:fixed;right:14px;bottom:10px;color:#cfe0ff;font-size:13px;opacity:.75;z-index:9}
+#prog{position:absolute;left:470px;right:0;bottom:0;height:5px;background:#e6eaf2;z-index:4}#prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+  <div class="left">
+    <div class="kick">Ask your AI · a real example</div>
+    <h1>Rotary as a leadership lab for younger people</h1>
+    <p class="lead">One of the ready-made prompts in the Pathways Explorer, used with ChatGPT, Copilot, Gemini or Claude.</p>
+    <div class="ctx"><h4>1 · About your club</h4><div id="fields"></div></div>
+    <div class="why" id="why">
+      <div data-w="ask"><b>It asks before it advises</b>Up to three questions, so the answer fits your club.</div>
+      <div data-w="opt"><b>Options, not rules</b>Ideas to explore. Your club decides.</div>
+      <div data-w="check"><b>It tells you what to check</b>Local facts are yours to confirm.</div>
+      <div data-w="conv"><b>Keep the conversation going</b>Ask a follow-up. It builds on what it knows.</div>
+    </div>
+    <div class="foot" id="foot"></div>
+  </div>
+  <div class="right">
+    <div class="bar"><i></i>Your AI assistant<span class="sp"></span><span class="st" id="st">Ready</span></div>
+    <div id="chat" aria-live="polite"></div>
+  </div>
+  <div id="prog"><i></i></div>
+  <div id="end"><div class="endin">
+    <div>
+      <div class="kick">Try it yourself</div>
+      <h2>Ten minutes, and your Board has fresh ideas to talk about.</h2>
+      <ol><li>Open the Pathways Explorer and tap <b>Ask your AI</b></li><li>Fill in a few lines about your club</li><li>Pick a question and copy the prompt</li><li>Paste it into the AI you already use, and keep asking</li></ol>
+    </div>
+    <div class="qr"><div id="qr"></div>Pathways Explorer</div>
+  </div></div>
+</div></div>
+<div id="hint">Click, space or → to continue · ← back</div>
+<script src="app/qrcode.js"></script>
+<script>
+/* ================= EDIT THE DEMO HERE =================
+   club: the details shown on the left (they also go into the prompt).
+   Everything the AI "says" was written by an AI (Claude) for this demo and trimmed to fit the screen.
+   In text: "## " starts a heading, "- " a bullet, "1. " a numbered line, **bold**, [[ ]] a gold CV box. */
+var DEMO = {
+  label: 'Real example with the Rotary Club of Berwick. Answers trimmed to fit the screen; your AI will word things differently every time.',
+  club: [
+    ['Club', 'Rotary Club of Berwick'],
+    ['Town', 'Berwick, Victoria'],
+    ['Members', '35'],
+    ['Age mix', 'mostly over 65, one in their 40s'],
+    ['We meet', 'dinner on Wednesdays'],
+    ['Proud of', 'the Rotary Playground Repurposing project'],
+    ['We\'d change', 'build our club\'s future by developing leaders who want to make a difference in the community and their own lives']
+  ],
+  questions: 'Happy to help. Three quick questions first, so this fits your club rather than clubs in general:\n\n1. Are there any people aged 25–40 already **near** the club: partners, project volunteers, past RYLA or Rotaract people, local business contacts?\n2. Which project in the next six months could someone **genuinely lead**, with a budget and a team, rather than just help out at?\n3. How much room is there to **flex**: could a member join some projects without the Wednesday dinner?',
+  answers: '1. A few family members and friends help out on the playground project. Not many beyond that.\n2. The next stage of the Playground Repurposing project.\n3. We\'d be open to a project-only option, but some members will want convincing.',
+  reply: '## What 25–40s often look for\n- **Skills they can point to:** leading people, running a budget, managing an event\n- **Flexibility:** short, defined commitments that fit around work and young families\n- **Visible impact** in their own community, and people worth knowing\n\n## Options to explore\n- **Lead a project, not join a committee:** offer the next stage of the playground project to a newer member as project lead, with an experienced member as mentor\n- **A project-only membership** trial for a year, reviewed by the Board\n- **Invite the family and friends who already help** to lead one part of it: volunteers, local families, or telling the story online\n- **Sponsor a young local leader to RYLA**, then invite them to help lead the project\n- **Partner with a local employer** whose staff could lead a community project as professional development\n\n## How it reads on a CV\n[[For example: **Project lead, Playground Repurposing, Rotary Club of Berwick.** Led a volunteer team, managed the budget, worked with council and sponsors.]]\n\n## Habits that might put them off\n- A weekly dinner is a real cost in time and money for working parents\n- Waiting years before being trusted to lead\n- Insider words like "makeup", "classification" and "fines"\n\n## Double-check locally\n- RYLA dates and costs: your District youth chair\n- Nearest Rotaract club: rotary.org club finder\n- Employer volunteering-leave schemes: ask local businesses directly',
+  followup: 'Design a 6-month "lead a project" pathway for a new member in their 30s.',
+  reply2: '## Six months, from guest to project lead\n- **Month 1:** help at one working bee and meet the current project lead over coffee\n- **Month 2:** own one small piece, such as the volunteer roster\n- **Month 3:** co-lead a planning meeting, with a mentor alongside\n- **Month 4:** set the budget and present it to the Board\n- **Month 5:** lead the team on the day, with the mentor in the background\n- **Month 6:** run the debrief, tell the club what they learned, and decide what\'s next\n\nThe mentor\'s job is to step back a little more each month. Want a one-page version for the Board?'
+};
+/* ======================================================= */
+
+function promptText() {
+  var c = {}; DEMO.club.forEach(function (r) { c[r[0]] = r[1]; });
+  return 'We’re a small group of members from the ' + c['Club'] + ' in ' + c['Town'] + ', Australia. We have ' + c['Members'] + ' members who are ' + c['Age mix'] + '. We meet: ' + c['We meet'] + '. A project we’re proud of is ' + c['Proud of'] + '. What we’d most like to change: ' + c['We\'d change'] + '.\n\nWe think a Rotary club could be a great place for people aged roughly 25–40 to build leadership skills, but we may not be offering or describing it in a way that appeals to them.\n\n1. What are people in this age group usually looking for from volunteering…\n2. Suggest practical ways a club like ours could offer real leadership experience…\n3. How could a younger person describe what they gained on a CV…\n4. Which of our habits might discourage this age group?\n\nHow we’d like you to answer:\n- <hl>Before you start, ask up to three questions</hl> that would help you tailor this. Wait for the answers.\n- <hl>Give options and ideas to explore, not one right answer</hl> or a set of rules.\n- Keep it practical for volunteers, in plain Australian English.\n- <hl>Finish with anything that should be double-checked locally.</hl>';
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/&lt;hl&gt;(.+?)&lt;\/hl&gt;/g, '<span class="hl">$1</span>'); }
+function md(t) {
+  var out = [], list = null;
+  t.split('\n').forEach(function (l) {
+    var m;
+    if ((m = l.match(/^- (.*)/)) || (m = l.match(/^\d+\. (.*)/))) { var tag = /^-/.test(l) ? 'ul' : 'ol'; if (list !== tag) { if (list) out.push('</' + list + '>'); out.push('<' + tag + '>'); list = tag; } out.push('<li>' + inline(m[1]) + '</li>'); return; }
+    if (list) { out.push('</' + list + '>'); list = null; }
+    if ((m = l.match(/^## (.*)/))) out.push('<h3>' + inline(m[1]) + '</h3>');
+    else if ((m = l.match(/^\[\[(.*)\]\]$/))) out.push('<div class="cv">' + inline(m[1]) + '</div>');
+    else if (l.trim()) out.push('<p>' + inline(l) + '</p>');
+  });
+  if (list) out.push('</' + list + '>');
+  return out.join('');
+}
+
+var chat = document.getElementById('chat'), st = document.getElementById('st'), fields = document.getElementById('fields');
+document.getElementById('foot').textContent = DEMO.label;
+fields.innerHTML = DEMO.club.map(function (r, i) { return '<div class="f"><span>' + esc(r[0]) + '</span><b data-i="' + i + '"></b></div>'; }).join('');
+
+/* steps: each builds the screen from scratch, so ← and → always land in the same place */
+var STEPS = ['blank', 'club', 'prompt', 'questions', 'answers', 'reply', 'followup', 'end'];
+var step = 0, anim = null;
+function stopAnim() { if (anim) { anim.finish(); anim = null; } }
+function bubble(who, html) {
+  var m = document.createElement('div'); m.className = 'msg ' + who;
+  m.innerHTML = '<div class="av">' + (who === 'me' ? 'Us' : 'AI') + '</div><div class="bub">' + html + '</div>';
+  chat.appendChild(m); chat.scrollTop = Math.max(0, m.offsetTop - 16); return m.querySelector('.bub');
+}
+/* streams text in word by word; a click finishes it at once */
+function stream(bub, text, done) {
+  var words = text.split(/(\s+)/), n = 0, timer, finished = false;
+  bub.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; st.textContent = 'Thinking…';
+  function fin() { if (finished) return; finished = true; clearInterval(timer); clearTimeout(wait); bub.innerHTML = md(text); follow(bub); st.textContent = 'Ready'; anim = null; if (done) done(); }
+  var wait = setTimeout(function () {
+    st.textContent = 'Writing…';
+    timer = setInterval(function () { n += 3; bub.innerHTML = md(words.slice(0, n).join('')); follow(bub); if (n >= words.length) fin(); }, 28);
+  }, 700);
+  anim = { finish: fin };
+}
+/* keep the top of a new answer in view while it fits, then follow the writing */
+function follow(bub) { var m = bub.parentNode, top = m.offsetTop - 16; chat.scrollTop = (m.offsetHeight + 40 < chat.clientHeight) ? top : chat.scrollHeight; }
+function lightWhy(k) { [].forEach.call(document.querySelectorAll('#why div'), function (d) { d.classList.toggle('on', k.indexOf(d.dataset.w) > -1); }); }
+function setFields(n, animate) {
+  [].forEach.call(fields.querySelectorAll('b'), function (b, i) { b.textContent = i < n ? DEMO.club[i][1] : ''; });
+  if (!animate) return;
+  var i = 0, timer = setInterval(function () { var b = fields.querySelector('b[data-i="' + i + '"]'); if (b) b.textContent = DEMO.club[i][1]; i++; if (i >= DEMO.club.length) { clearInterval(timer); anim = null; } }, 180);
+  [].forEach.call(fields.querySelectorAll('b'), function (b) { b.textContent = ''; });
+  anim = { finish: function () { clearInterval(timer); setFields(DEMO.club.length); anim = null; } };
+}
+function render(s, animate) {
+  stopAnim(); chat.innerHTML = ''; document.getElementById('end').classList.remove('show');
+  var k = STEPS[s];
+  setFields(s >= 1 ? DEMO.club.length : 0, animate && k === 'club');
+  var on = [];
+  if (s === 2) bubble('me', md(promptText()));
+  if (s > 2) bubble('me', '<div class="sent"><b>📋 Our club details + the ready-made prompt</b>Four questions, and how we\'d like it to answer: <span class="hl">ask first</span> <span class="hl">options, not rules</span> <span class="hl">what to check</span></div>');
+  if (s >= 3) { var b = bubble('ai', ''); on = ['ask']; if (animate && k === 'questions') stream(b, DEMO.questions); else b.innerHTML = md(DEMO.questions); }
+  if (s >= 4) bubble('me', md(DEMO.answers));
+  if (s >= 5) { var r = bubble('ai', ''); on = ['opt', 'check']; if (animate && k === 'reply') stream(r, DEMO.reply); else r.innerHTML = md(DEMO.reply); }
+  if (s >= 6) { bubble('me', md(DEMO.followup)); var r2 = bubble('ai', ''); on = ['conv']; if (animate && k === 'followup') stream(r2, DEMO.reply2); else r2.innerHTML = md(DEMO.reply2); }
+  if (k === 'prompt') on = ['ask', 'opt', 'check'];
+  lightWhy(on);
+  if (k === 'end') document.getElementById('end').classList.add('show');
+  /* show the newest message from its top, so the audience reads it from the start */
+  if (!animate || k === 'prompt' || k === 'answers') { var last = chat.lastElementChild; if (last) chat.scrollTop = Math.max(0, last.offsetTop - 20); }
+  document.querySelector('#prog i').style.width = (s / (STEPS.length - 1) * 100) + '%';
+  if (s === 0) st.textContent = 'Ready';
+}
+function go(d) {
+  if (anim && d > 0) { stopAnim(); return; }          /* first click finishes the typing */
+  var n = step + d;
+  if (n < 0 || n >= STEPS.length) { try { parent.postMessage({ aidemo: n < 0 ? 'before' : 'after' }, '*'); } catch (e) {} return; }
+  step = n; render(step, d > 0);
+}
+document.addEventListener('keydown', function (e) {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) > -1) { e.preventDefault(); go(1); }
+  else if (['ArrowLeft', 'PageUp'].indexOf(e.key) > -1) { e.preventDefault(); go(-1); }
+  else if (e.key === 'Home') { step = 0; render(0); }
+  else if (e.key === 'Escape') { try { parent.postMessage({ aidemo: 'close' }, '*'); } catch (x) {} }
+});
+document.getElementById('stage').addEventListener('click', function (e) { if (!e.target.closest('a,button')) go(1); });
+window.addEventListener('message', function (e) { var m = e.data || {}; if (m.aidemo === 'step') go(m.d); if (m.aidemo === 'reset') { step = 0; render(0); } });
+function fit() { var s = Math.min(innerWidth / 1600, innerHeight / 900); document.getElementById('stage').style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+addEventListener('resize', fit); fit();
+if (/[?&]embed=1/.test(location.search)) document.getElementById('hint').style.display = 'none';
+try { var q = qrcode(0, 'M'); q.addData(new URL('membership-explorer.html', location.href).href.replace(/^http:\/\/(localhost|127\.0\.0\.1)[^/]*\//, 'https://david-rotary.github.io/PELDS2026/')); q.make(); document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) {}
+render(0);
+</script>
+</body>
+</html>
