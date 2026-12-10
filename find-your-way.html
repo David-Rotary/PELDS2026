@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It's in your hands · Membership resources · District 9815</title>
+<meta name="description" content="Everything Rotary District 9815 has built to help clubs grow, from curious member to club leader.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+/* Edit the content in the DATA section of the script at the bottom of this file. */
+#fyw{--navy:#17458F;--deep:#0B2A5C;--azure:#0067C8;--sky:#00A2E0;--gold:#F7A81B;--goldsoft:#fff4dc;--ink:#14213d;--muted:#55607a;--line:#e3e8f2;--soft:#f4f7fc;
+  font-family:'Hanken Grotesk',Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.5;background:#fff}
+#fyw *{box-sizing:border-box}
+#fyw a{color:var(--azure)}
+#fyw h2,#fyw h3{font-family:'Fraunces',Georgia,serif;color:var(--deep);margin:0}
+body{margin:0}
+
+/* hero */
+#fyw .hero{background:radial-gradient(circle at 92% 0%,rgba(0,162,224,.35),transparent 42%),linear-gradient(120deg,#0B2A5C 0%,#17458F 55%,#0067C8 100%);color:#fff;padding:40px 32px 34px}
+#fyw .hero-in{max-width:1120px;margin:0 auto;display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap}
+#fyw .hero-txt{flex:1 1 520px}
+#fyw .crumb{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#bfe3ff;font-weight:600;margin-bottom:10px}
+#fyw .hero h1{font-family:'Fraunces',Georgia,serif;font-size:52px;line-height:1.05;margin:0 0 14px;color:#fff}
+#fyw .hero h1 span{color:var(--gold)}
+#fyw .hero p{font-size:19px;color:#e2ecff;margin:0;max-width:620px}
+#fyw .hero-cta{display:flex;flex-direction:column;gap:10px;flex:0 0 260px}
+#fyw .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+#fyw .btn.gold{background:var(--gold);color:var(--deep)}
+#fyw .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+#fyw .btn.navy{background:var(--navy);color:#fff}
+#fyw .btn:hover{filter:brightness(1.06)}
+#fyw .rainbow{height:6px;background:linear-gradient(90deg,#F7A81B 0 16.6%,#E02927 16.6% 33.3%,#872175 33.3% 50%,#0067C8 50% 66.6%,#00A2E0 66.6% 83.3%,#009739 83.3%)}
+#fyw .stats{max-width:1120px;margin:22px auto 0;display:flex;gap:28px;flex-wrap:wrap;color:#cfe0ff;font-size:14px}
+#fyw .stats b{display:block;font-family:'Fraunces',Georgia,serif;font-size:28px;color:#fff;line-height:1.1}
+
+#fyw .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+#fyw section{padding:44px 0 8px}
+#fyw .kicker{font-size:13px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--azure);margin-bottom:6px}
+#fyw .sec-h{font-size:34px;line-height:1.15;margin-bottom:8px}
+#fyw .sec-sub{color:var(--muted);font-size:17px;margin:0 0 22px;max-width:760px}
+
+/* the doors */
+#fyw .ladder{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+#fyw .ladder:before{content:"";position:absolute;left:8%;right:8%;top:34px;height:3px;background:linear-gradient(90deg,var(--sky),var(--navy),var(--gold));border-radius:3px;z-index:0}
+#fyw .door{position:relative;z-index:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 12px 14px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+#fyw .door:hover{border-color:#b9cbea;transform:translateY(-2px)}
+#fyw .door .dot{width:44px;height:44px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:20px;color:#fff;background:var(--c)}
+#fyw .door b{display:block;font-size:16px;line-height:1.25}
+#fyw .door span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
+#fyw .door[aria-selected="true"]{border-color:var(--c);box-shadow:0 10px 26px rgba(11,42,92,.14)}
+#fyw .door[aria-selected="true"] b{color:var(--deep)}
+#fyw .ladder-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:-6px 4px 18px}
+
+#fyw .panel{border-radius:20px;background:var(--soft);border:1px solid var(--line);padding:26px 26px 22px;border-top:6px solid var(--c)}
+#fyw .panel-head{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+#fyw .panel-head h3{font-size:28px;line-height:1.2}
+#fyw .panel-head p{margin:6px 0 0;color:var(--muted);font-size:17px;max-width:640px}
+#fyw .voice{background:#fff;border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px;font-size:15px;max-width:330px;color:var(--ink)}
+#fyw .voice i{display:block;font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin-bottom:4px}
+#fyw .steps{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px}
+#fyw .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
+#fyw .step:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,42,92,.1)}
+#fyw .step .lab{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--c)}
+#fyw .step b{font-size:18px;color:var(--deep);line-height:1.25}
+#fyw .step p{margin:0;font-size:15px;color:var(--muted)}
+#fyw .step .go{margin-top:auto;padding-top:6px;font-weight:700;font-size:14px;color:var(--azure)}
+#fyw .step.first{background:linear-gradient(160deg,#fff 55%,var(--goldsoft));border:2px solid var(--gold)}
+#fyw .also{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+#fyw .also a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:600;color:var(--navy)}
+#fyw .nextup{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px dashed #c9d4e8;padding-top:14px}
+#fyw .nextup p{margin:0;font-size:15px;color:var(--muted)}
+#fyw .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--azure);cursor:pointer;text-decoration:underline}
+
+/* talks shelf */
+#fyw .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+#fyw .talk{border-radius:16px;border:1px solid var(--line);background:#fff;overflow:hidden;display:flex;flex-direction:column}
+#fyw .talk .time{background:var(--deep);color:#fff;padding:14px 16px 12px}
+#fyw .talk .time b{font-family:'Fraunces',Georgia,serif;font-size:34px;line-height:1;display:block}
+#fyw .talk .time span{font-size:13px;color:#bfd6ff;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+#fyw .talk .tb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+#fyw .talk h3{font-size:19px;line-height:1.2}
+#fyw .talk p{margin:0;font-size:14.5px;color:var(--muted)}
+#fyw .talk .who{font-size:13px;color:var(--navy);font-weight:600}
+#fyw .talk .acts{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:6px}
+#fyw .talk .acts a{font-weight:700;font-size:14px;text-decoration:none}
+#fyw .talk .acts a.main{background:var(--navy);color:#fff;border-radius:999px;padding:9px 14px;text-align:center}
+
+/* invite band */
+#fyw .band{margin-top:40px;border-radius:20px;background:linear-gradient(120deg,#0B2A5C,#17458F);color:#fff;padding:28px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#fyw .band h3{color:#fff;font-size:26px}
+#fyw .band p{margin:6px 0 0;color:#dbe6ff;max-width:620px}
+#fyw .band .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* everything */
+#fyw .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+#fyw .chipf{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer}
+#fyw .chipf[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+#fyw .search{flex:1 1 220px;min-width:200px;border:1px solid #cfd8ea;border-radius:999px;padding:9px 16px;font:inherit;font-size:15px}
+#fyw .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#fyw .item{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);background:#fff}
+#fyw .item:hover{border-color:#b9cbea;background:#fbfcff}
+#fyw .item .meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#fyw .item .meta span{color:var(--muted)}
+#fyw .item .meta .ty{color:var(--azure)}
+#fyw .item b{font-size:16.5px;color:var(--deep)}
+#fyw .item p{margin:0;font-size:14.5px;color:var(--muted)}
+#fyw .none{color:var(--muted);padding:12px 0}
+
+#fyw .foot{margin:44px 0 0;padding:22px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+@media (max-width:980px){
+  #fyw .steps{grid-template-columns:1fr 1fr}
+  #fyw .step.first{grid-column:1 / -1}
+  #fyw .shelf{grid-template-columns:repeat(3,1fr)}
+  #fyw .grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  #fyw .hero{padding:28px 20px 26px}
+  #fyw .hero h1{font-size:38px}
+  #fyw .hero p{font-size:17px}
+  #fyw .hero-cta{flex:1 1 100%}
+  #fyw .stats{gap:14px 18px}
+  #fyw .stats>div{flex:0 0 calc(50% - 9px)}
+  #fyw .stats b{font-size:24px}
+  #fyw .wrap{padding:0 18px}
+  #fyw .sec-h{font-size:27px}
+  #fyw .ladder{grid-template-columns:1fr;gap:8px}
+  #fyw .ladder:before{left:39px;right:auto;top:20px;bottom:20px;width:3px;height:auto}
+  #fyw .door{display:grid;grid-template-columns:44px 1fr;gap:0 12px;text-align:left;align-items:center;padding:10px 12px}
+  #fyw .door .dot{margin:0;grid-row:span 2}
+  #fyw .door span{margin-top:0}
+  #fyw .ladder-ends{display:none}
+  #fyw .panel{padding:20px 16px}
+  #fyw .steps,#fyw .grid{grid-template-columns:1fr}
+  #fyw .shelf{grid-template-columns:1fr 1fr}
+  #fyw .voice{max-width:none}
+}
+@media (max-width:440px){#fyw .shelf{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="fyw">
+  <header class="hero">
+    <div class="hero-in">
+      <div class="hero-txt">
+        <div class="crumb">Rotary District 9815 · Membership</div>
+        <h1>It's in <span>your</span> hands.</h1>
+        <p>Everything the District has built to help clubs grow, in one place. Whoever you are in your club, there's a door here for you, and you don't need a title to open it.</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn gold" href="#fyw-doors" data-jump="fyw-doors">Find your door ↓</a>
+        <a class="btn ghost" href="#fyw-talks" data-jump="fyw-talks">Something to present</a>
+        <a class="btn ghost" href="#fyw-all" data-jump="fyw-all">Browse everything</a>
+      </div>
+    </div>
+    <div class="stats" id="fyw-stats"></div>
+  </header>
+  <div class="rainbow"></div>
+
+  <div class="wrap">
+    <section id="fyw-doors">
+      <div class="kicker">Find your door</div>
+      <h2 class="sec-h">Where are you starting from?</h2>
+      <p class="sec-sub">Pick the one that sounds most like you today. Each door shows where to start, what to try next, and the step after that.</p>
+      <div class="ladder" role="tablist" aria-label="Where are you starting from?" id="fyw-ladder"></div>
+      <div class="ladder-ends"><span>Just wondering</span><span>Leading the club</span></div>
+      <div class="panel" id="fyw-panel" role="tabpanel"></div>
+    </section>
+
+    <section id="fyw-talks">
+      <div class="kicker">Get the conversation started</div>
+      <h2 class="sec-h">Something to present at your club</h2>
+      <p class="sec-sub">Ready-made, tested in real rooms, and free to use. Pick by how much time you've got. Each one comes with a guide, so you don't need to be a confident presenter.</p>
+      <div class="shelf" id="fyw-shelf"></div>
+
+      <div class="band">
+        <div>
+          <h3>Ready to drive it in your club?</h3>
+          <p>Any member can be a membership driver. Put your name down, join the drivers' circle (30 minutes on Zoom, once a month) and you won't be doing it on your own.</p>
+        </div>
+        <div class="acts">
+          <a class="btn gold" id="fyw-signup" target="_blank" rel="noopener">I'm in</a>
+          <a class="btn ghost" id="fyw-kit" target="_blank" rel="noopener">The drivers' kit</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="fyw-all">
+      <div class="kicker">Everything in one place</div>
+      <h2 class="sec-h">Browse every resource</h2>
+      <p class="sec-sub">Filter by who it's for, or search for what you need.</p>
+      <div class="tools">
+        <div id="fyw-filters" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <input class="search" id="fyw-search" type="search" placeholder="Search, e.g. Board, new members, invite" aria-label="Search the resources">
+      </div>
+      <div class="grid" id="fyw-grid"></div>
+      <div class="none" id="fyw-none" hidden>Nothing matches that yet. Try a different word.</div>
+    </section>
+
+    <div class="foot">
+      <span>Rotary District 9815 · Membership Growth Strategy 2026–2029 · Each club chooses its own way forward.</span>
+      <span>Tried something? <a id="fyw-report" target="_blank" rel="noopener">Tell us how it went</a></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* ======================= DATA: edit here ======================= */
+  var GH = 'https://david-rotary.github.io/PELDS2026/';
+  var CR = 'https://portal.clubrunner.ca/50387/Documents/en-au/';
+  var SIGNUP = 'https://form.jotform.com/263301872060045';
+
+  /* Every resource, once. who: curious, help, driver, mc, lead · type: Tool, Guide, Talk, Document, Session */
+  var R = {
+    growthplan: { t: 'You Are the Growth Plan', d: 'A short guide for every member: what one person can do for their club.', u: CR + 'dfc8b529-31d0-48d6-8427-82489c3b1300/1/', type: 'Document', time: '10 min read', who: ['curious', 'help'] },
+    explorerme: { t: 'What could I do?', d: 'The Membership Pathways Explorer, set up for one member: small things to try and why people stay.', u: GH + 'membership-explorer.html?mode=me', type: 'Tool', time: '10 min', who: ['curious', 'help'] },
+    sam: { t: 'Meet Sam', d: 'One membership story in five moments. A 20-minute talk for a club meeting, with live votes.', u: GH + 'sam.html', guide: GH + 'sam-run-sheet.html', type: 'Talk', time: '20 min', who: ['curious', 'driver'] },
+    growwithus: { t: '“Grow with us” invitation kit', d: 'A flyer, website and social words, and a personal message inviting someone to a real project.', u: GH + 'grow-with-us.html', type: 'Tool', time: '15 min', who: ['help', 'driver', 'mc'] },
+    story: { t: "Share your club's story", d: 'Something that worked, in three questions. It helps the next club have a go.', u: GH + 'share-a-story.html', type: 'Tool', time: '2 min', who: ['help', 'driver'] },
+    report: { t: 'Tried something? Tell us how it went', d: 'One minute, anonymous. "Not yet" is a perfectly good answer.', u: GH + 'report.html', type: 'Tool', time: '1 min', who: ['help', 'driver', 'mc'] },
+    explorer: { t: 'Membership Pathways Explorer', d: "The District's plan in one picture: ideas to borrow, experiments, conversation cards and AI prompts.", u: GH + 'membership-explorer.html', type: 'Tool', time: '15 min+', who: ['help', 'driver', 'mc', 'lead'] },
+    aidemo: { t: 'Ask your AI: a real example', d: 'See how one ready-made prompt turns into fresh ideas for your club, step by step.', u: GH + 'ai-demo.html', type: 'Guide', time: '5 min', who: ['help', 'lead'] },
+    imin: { t: "Membership drivers' kit", d: 'What a driver does, three ways to start, every tool in one list, and the sign-up.', u: GH + 'im-in.html', type: 'Guide', time: '5 min', who: ['driver'] },
+    boardpack: { t: 'Board conversation pack', d: 'A ten-minute standing agenda item and conversation cards to print and cut out.', u: GH + 'board-pack.html', type: 'Tool', time: '10 min', who: ['driver', 'mc', 'lead'] },
+    growclub: { t: 'Grow Your Club, Grow Your People', d: 'A 90-minute club night where the whole club writes its own one-page plan.', u: GH + 'grow-your-club.html', guide: GH + 'club-night-guide.html', type: 'Session', time: '90 min', who: ['driver', 'mc', 'lead'] },
+    nightguide: { t: 'Club night facilitator guide', d: 'How to prepare and run Grow Your Club, and what to do afterwards.', u: GH + 'club-night-guide.html', type: 'Guide', time: '10 min read', who: ['driver', 'mc'] },
+    circle: { t: "The drivers' circle", d: 'Thirty minutes on Zoom, once a month. Two stories, one card, one small next step each.', u: GH + 'drivers-circle.html', type: 'Guide', time: '30 min a month', who: ['driver', 'mc'] },
+    drivers: { t: "It's in your hands", d: 'The District session that launched the drivers: 17 slides with live votes, walls and an AI summary.', u: GH + 'drivers.html', guide: GH + 'drivers-run-sheet.html', type: 'Talk', time: '30 min', who: ['driver', 'mc', 'lead'] },
+    hub: { t: 'Membership Hub', d: 'Attract, onboard, engage and retain, on the District website.', u: 'https://www.rotary9815.org.au/page/membership-flow', type: 'Guide', time: 'Any time', who: ['mc', 'lead'] },
+    sprint: { t: 'The One Ask Sprint', d: 'A 90-day playbook for Membership Chairs: one ask, done well.', u: CR + 'a49726ca-7157-4e2b-b45d-cd869bf0e077/1/', type: 'Document', time: '90 days', who: ['mc'] },
+    stranger: { t: 'From Stranger to Family', d: 'A new member action plan, from first visit to feeling at home.', u: CR + 'aa1644f0-f79a-425e-960b-0893f7b8149c/1/', type: 'Document', time: '15 min read', who: ['mc', 'help'] },
+    snapshot: { t: 'Club membership snapshot', d: "Your club's real numbers in five minutes, printed for the Board.", u: GH + 'club-snapshot.html', type: 'Tool', time: '5 min', who: ['mc', 'lead'] },
+    launchmc: { t: "Club Leaders' Launchpad: Membership Chair", d: 'Your first three moves, keeping members, and starting the conversation, on your phone.', u: GH + 'launchpad.html#mc', type: 'Tool', time: 'Any time', who: ['mc'] },
+    toolkitmc: { t: 'Your path in the toolkit', d: 'A step-by-step path for Membership Chairs that ticks off as you go.', u: GH + 'START%20HERE.html?role=mc', type: 'Tool', time: 'Self-paced', who: ['mc'] },
+    partnership: { t: 'You and your Membership Chair', d: 'Toolkit module for a President and Membership Chair to work through together.', u: GH + 'START%20HERE.html#/m/membership-partnership/0', type: 'Session', time: '40 min', who: ['mc', 'lead'] },
+    launchpad: { t: "Club Leaders' Launchpad", d: 'The essentials for President-Elects and Presidents, on your phone.', u: GH + 'launchpad.html', type: 'Tool', time: 'Any time', who: ['lead'] },
+    toolkit: { t: "Club Leaders' Toolkit", d: 'Modules, scenarios and AI practice conversations for club leaders, now and next.', u: GH + 'START%20HERE.html', type: 'Tool', time: 'Self-paced', who: ['lead', 'driver'] },
+    clearing: { t: 'Clearing the Way', d: 'A one-page Board briefing on what gets in the way of growth.', u: CR + '3a597594-a37f-4b66-b4b5-ddbea0df6873/1/', type: 'Document', time: '5 min read', who: ['lead'] },
+    whyarent: { t: "Why Aren't We Growing?", d: 'A Board discussion paper to start an honest conversation.', u: CR + 'db6581b1-43ce-42f3-8db1-5c583fc2627a/1/', type: 'Document', time: '15 min read', who: ['lead', 'mc'] },
+    future: { t: 'Could I lead one day?', d: 'A welcome page for anyone wondering whether club leadership could be for them.', u: GH + 'launchpad.html?welcome=1', type: 'Guide', time: '5 min', who: ['curious', 'lead'] }
+  };
+
+  /* The five doors, in order from "just wondering" to "leading the club" */
+  var DOORS = [
+    { id: 'curious', c: '#00A2E0', n: '1', name: "I'm curious", short: 'Wondering what this is all about',
+      title: 'Start with what your club already has',
+      sub: "You don't need a role to make a difference. These show what one member can do, and why it matters.",
+      voice: 'The friendships, the projects, the things you learned because someone gave you a go. That\'s what people join.',
+      first: 'growthplan', then: ['explorerme', 'sam'], also: ['future'],
+      next: 'help', nextLine: 'Feel like doing one small thing?' },
+    { id: 'help', c: '#0067C8', n: '2', name: "I'd like to help", short: 'One small thing for my club',
+      title: 'One small thing, done well',
+      sub: 'Invite one person to a real project, welcome someone new, or share what worked. Small things, done by many members, change a club.',
+      voice: 'One honest invitation from a member beats any campaign.',
+      first: 'growwithus', then: ['stranger', 'story'], also: ['explorer', 'aidemo', 'report'],
+      next: 'driver', nextLine: 'Ready to get the conversation going in your club?' },
+    { id: 'driver', c: '#17458F', n: '3', name: "I'll start the conversation", short: 'A membership driver',
+      title: 'Get your club talking',
+      sub: 'Not a committee, not a title. A driver starts one conversation and keeps it going, with other drivers beside them.',
+      voice: 'Start one conversation, try one small thing for 90 days, and tell us how it went.',
+      first: 'imin', then: ['boardpack', 'growclub'], also: ['sam', 'drivers', 'circle', 'report'],
+      next: 'mc', nextLine: 'Working closely with your Membership Chair?' },
+    { id: 'mc', c: '#872175', n: '4', name: "I'm a Membership Chair", short: 'Keeping and growing members',
+      title: "You're not doing this alone",
+      sub: 'Know your numbers, keep the members you have, and get the whole Board behind you. Membership is the whole club\'s job.',
+      voice: 'Keeping the members you have is the fastest growth there is.',
+      first: 'snapshot', then: ['hub', 'sprint'], also: ['launchmc', 'toolkitmc', 'stranger', 'partnership', 'circle'],
+      next: 'lead', nextLine: 'Bringing your President and Board along?' },
+    { id: 'lead', c: '#F7A81B', n: '5', name: "I'm leading the club", short: 'President, President-Elect, Board',
+      title: 'Put membership at the heart of the Board',
+      sub: 'Ten minutes at every Board meeting, a plan the club owns, and a Membership Chair who feels backed.',
+      voice: 'A Membership Chair on their own burns out. A Board behind them changes the club.',
+      first: 'launchpad', then: ['boardpack', 'partnership'], also: ['toolkit', 'clearing', 'whyarent', 'snapshot', 'explorer'],
+      next: null, nextLine: 'Know someone who could lead one day? Send them the "Could I lead one day?" page.' }
+  ];
+
+  /* Talks and sessions, shortest first */
+  var TALKS = [
+    { k: 'boardpack', time: '10', unit: 'minutes', name: 'A card at the Board table', who: 'Your Board', d: 'One conversation card and one thing to try, every meeting.', main: 'Get the pack' },
+    { k: 'sam', time: '20', unit: 'minutes', name: 'Meet Sam', who: 'A club meeting', d: 'One membership story in five moments, with phone votes.', main: 'Open the talk', guide: 'Run sheet' },
+    { k: 'drivers', time: '30', unit: 'minutes', name: "It's in your hands", who: 'A club or cluster, in person or on Zoom', d: 'The District launch session: three shifts, three doors, and the ask.', main: 'Open the talk', guide: 'Run sheet' },
+    { k: 'partnership', time: '40', unit: 'minutes', name: 'You and your Membership Chair', who: 'President and Membership Chair', d: 'Work through it together, then agree who does what.', main: 'Open the module' },
+    { k: 'growclub', time: '90', unit: 'minutes', name: 'Grow your club night', who: 'The whole club', d: 'Tables, votes and a one-page plan the club writes itself.', main: 'Open the session', guide: 'Facilitator guide' }
+  ];
+
+  var FILTERS = [
+    { id: 'all', name: 'Everything' },
+    { id: 'help', name: 'Every member' },
+    { id: 'driver', name: 'Drivers' },
+    { id: 'mc', name: 'Membership Chairs' },
+    { id: 'lead', name: 'Presidents and Boards' },
+    { id: 'talks', name: 'Talks and sessions' }
+  ];
+  /* =================== end of DATA =================== */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var EMBED = /[?&]embed=1/.test(location.search) || window.self !== window.top;
+  if (EMBED) $('fyw').classList.add('embed');
+  var ext = ' target="_blank" rel="noopener"';
+
+  $('fyw-signup').href = SIGNUP;
+  $('fyw-kit').href = R.imin.u;
+  $('fyw-report').href = R.report.u;
+
+  var keys = Object.keys(R);
+  $('fyw-stats').innerHTML =
+    '<div><b>' + keys.length + '</b>tools, guides and talks</div>' +
+    '<div><b>5</b>doors, from curious to leading</div>' +
+    '<div><b>10 to 90</b>minutes: something for every meeting</div>' +
+    '<div><b>Free</b>no sign-up, works on a phone</div>';
+
+  /* doors */
+  var current = 'curious';
+  function renderLadder() {
+    $('fyw-ladder').innerHTML = DOORS.map(function (d) {
+      return '<button class="door" role="tab" style="--c:' + d.c + '" data-door="' + d.id + '" aria-selected="' + (d.id === current) + '">' +
+        '<div class="dot">' + d.n + '</div><b>' + esc(d.name) + '</b><span>' + esc(d.short) + '</span></button>';
+    }).join('');
+  }
+  function stepCard(k, lab, first) {
+    var r = R[k];
+    return '<a class="step' + (first ? ' first' : '') + '" href="' + esc(r.u) + '"' + ext + '>' +
+      '<span class="lab">' + esc(lab) + ' · ' + esc(r.time) + '</span><b>' + esc(r.t) + '</b><p>' + esc(r.d) + '</p><span class="go">Open ↗</span></a>';
+  }
+  function renderPanel() {
+    var d = DOORS.filter(function (x) { return x.id === current; })[0];
+    var p = $('fyw-panel');
+    p.style.setProperty('--c', d.c);
+    var nxt = d.next ? DOORS.filter(function (x) { return x.id === d.next; })[0] : null;
+    p.innerHTML =
+      '<div class="panel-head"><div><h3>' + esc(d.title) + '</h3><p>' + esc(d.sub) + '</p></div>' +
+      '<div class="voice"><i>Worth remembering</i>' + esc(d.voice) + '</div></div>' +
+      '<div class="steps">' + stepCard(d.first, 'Start here', true) + stepCard(d.then[0], 'Then', false) + stepCard(d.then[1], 'Then', false) + '</div>' +
+      (d.also.length ? '<div class="also"><span>Also for you:</span>' + d.also.map(function (k) { return '<a href="' + esc(R[k].u) + '"' + ext + '>' + esc(R[k].t) + '</a>'; }).join('') + '</div>' : '') +
+      '<div class="nextup"><p>' + esc(d.nextLine) + '</p>' +
+      (nxt ? '<button class="linkbtn" data-door="' + nxt.id + '">Next door: ' + esc(nxt.name) + ' →</button>' : '<a class="linkbtn" href="' + esc(R.future.u) + '"' + ext + '>Open the welcome page →</a>') +
+      '</div>';
+  }
+  function setDoor(id, scroll) {
+    if (!DOORS.some(function (d) { return d.id === id; })) return;
+    current = id; renderLadder(); renderPanel();
+    if (scroll) goTo('fyw-doors');
+    sendHeight();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-door]');
+    if (b) { setDoor(b.getAttribute('data-door'), b.classList.contains('linkbtn')); return; }
+    var j = e.target.closest('[data-jump]');
+    if (j) { e.preventDefault(); goTo(j.getAttribute('data-jump')); }
+  });
+  /* arrow keys move between doors */
+  $('fyw-ladder').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var i = DOORS.findIndex(function (d) { return d.id === current; });
+    i = (i + (e.key === 'ArrowRight' ? 1 : DOORS.length - 1)) % DOORS.length;
+    setDoor(DOORS[i].id); var btn = document.querySelector('#fyw-ladder [data-door="' + DOORS[i].id + '"]'); if (btn) btn.focus();
+  });
+
+  /* talks shelf */
+  $('fyw-shelf').innerHTML = TALKS.map(function (t) {
+    var r = R[t.k];
+    return '<div class="talk"><div class="time"><b>' + esc(t.time) + '</b><span>' + esc(t.unit) + '</span></div><div class="tb">' +
+      '<h3>' + esc(t.name) + '</h3><div class="who">For: ' + esc(t.who) + '</div><p>' + esc(t.d) + '</p><div class="acts">' +
+      '<a class="main" href="' + esc(r.u) + '"' + ext + '>' + esc(t.main) + '</a>' +
+      (t.guide && r.guide ? '<a href="' + esc(r.guide) + '"' + ext + '>' + esc(t.guide) + ' ↗</a>' : '') +
+      '</div></div></div>';
+  }).join('');
+
+  /* everything */
+  var filt = 'all', q = '';
+  $('fyw-filters').innerHTML = FILTERS.map(function (f) {
+    return '<button class="chipf" data-f="' + f.id + '" aria-pressed="' + (f.id === filt) + '">' + esc(f.name) + '</button>';
+  }).join('');
+  $('fyw-filters').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-f]'); if (!b) return;
+    filt = b.getAttribute('data-f');
+    [].forEach.call(this.querySelectorAll('[data-f]'), function (x) { x.setAttribute('aria-pressed', x === b); });
+    renderGrid();
+  });
+  $('fyw-search').addEventListener('input', function () { q = this.value.trim().toLowerCase(); renderGrid(); });
+  var ORDER = ['curious', 'help', 'driver', 'mc', 'lead'];
+  function rank(r) { return Math.min.apply(null, r.who.map(function (w) { return ORDER.indexOf(w); })); }
+  function renderGrid() {
+    var list = keys.map(function (k) { return R[k]; }).filter(function (r) {
+      if (filt === 'talks' && !(r.type === 'Talk' || r.type === 'Session')) return false;
+      if (filt === 'help' && !(r.who.indexOf('help') > -1 || r.who.indexOf('curious') > -1)) return false;
+      if (filt !== 'all' && filt !== 'talks' && filt !== 'help' && r.who.indexOf(filt) < 0) return false;
+      if (q && (r.t + ' ' + r.d + ' ' + r.type).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return rank(a) - rank(b) || a.t.localeCompare(b.t); });
+    $('fyw-grid').innerHTML = list.map(function (r) {
+      return '<a class="item" href="' + esc(r.u) + '"' + ext + '><div class="meta"><span class="ty">' + esc(r.type) + '</span><span>· ' + esc(r.time) + '</span></div>' +
+        '<b>' + esc(r.t) + '</b><p>' + esc(r.d) + '</p></a>';
+    }).join('');
+    $('fyw-none').hidden = list.length > 0;
+    sendHeight();
+  }
+
+  /* start on a door from the link: ?door=mc or #mc */
+  var m = (location.search + location.hash).match(/(?:door=|#)(curious|help|driver|mc|lead)\b/);
+  if (m) current = m[1];
+  renderLadder(); renderPanel(); renderGrid();
+
+  /* scrolling: inside the District website the page itself scrolls, so ask it to */
+  function goTo(id) {
+    var el = $(id);
+    if (window.parent !== window) {
+      try { window.parent.postMessage({ fywScrollTo: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12) }, '*'); } catch (e) {}
+    } else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  /* inside the District website: tell the page how tall we are, so there's no inner scroll bar */
+  function sendHeight() {
+    if (window.parent === window) return;
+    var h = Math.ceil(document.getElementById('fyw').getBoundingClientRect().height);
+    try { window.parent.postMessage({ fywHeight: h }, '*'); } catch (e) {}
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.getElementById('fyw'));
+  setTimeout(sendHeight, 600);
+})();
+</script>
+</body>
+</html>
